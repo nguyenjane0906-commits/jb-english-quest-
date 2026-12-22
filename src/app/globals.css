@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --bg-parchment: #F4EBD8;
+  --surface-card: #FBF7EE;
+  --surface-muted: #ECE1CA;
+  --text-ink: #282E29;
+  --text-muted: #566057;
+  --brand-forest: #344C3D;
+  --brand-forest-hover: #283C30;
+  --brand-moss: #648968;
+  --accent-gold: #B99A53;
+  --accent-gold-soft: #E5D4AC;
+  --status-warn: #A66A2C;
+  --status-err: #9E3B33;
+  --border-book: #D8C9A9;
+}
+
+@theme inline {
+  --color-parchment: var(--bg-parchment);
+  --color-card: var(--surface-card);
+  --color-muted-paper: var(--surface-muted);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-muted);
+  --color-forest: var(--brand-forest);
+  --color-forest-hover: var(--brand-forest-hover);
+  --color-moss: var(--brand-moss);
+  --color-gold: var(--accent-gold);
+  --color-gold-soft: var(--accent-gold-soft);
+  --color-warn: var(--status-warn);
+  --color-err: var(--status-err);
+  --color-book-border: var(--border-book);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-parchment);
+  color: var(--text-ink);
+  font-family: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Warm parchment book card */
+.jb-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-book);
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(40, 46, 41, 0.05);
+}
+
+.jb-card-gold {
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--accent-gold);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(52, 76, 61, 0.07);
+}
+
+/* Primary single CTA style */
+.jb-btn-primary {
+  background-color: var(--brand-forest);
+  color: #FBF7EE;
+  border: 1.5px solid var(--accent-gold);
+  border-radius: 0.875rem;
+  min-height: 48px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.jb-btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-forest-hover);
+}
+.jb-btn-primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+.jb-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.jb-btn-secondary {
+  background-color: var(--surface-card);
+  color: var(--brand-forest);
+  border: 1px solid var(--border-book);
+  border-radius: 0.875rem;
+  min-height: 44px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.jb-btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-muted);
+  border-color: var(--accent-gold);
+}
+
+/* Accessible focus outlines */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--brand-forest);
+  outline-offset: 2px;
+}
